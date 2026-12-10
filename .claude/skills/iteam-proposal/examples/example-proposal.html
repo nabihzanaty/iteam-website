@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1D33">
+<title>Cutting quote turnaround from three days to the same afternoon — iTeamExperts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#176A8A; --brand-deep:#146482;
+  --signal:#16AEC5; --signal-soft:#3FC3D9; --signal-tint:#E8F7F9;
+  --ink:#0B1D33; --ink-2:#16324F; --ink-3:#1E3A56;
+  --body:#22384F; --muted:#566B80;
+  --rule:#C7D3E0; --rule-dark:#2A4A69;
+  --paper:#F1F4F8; --white:#FFFFFF;
+  --on-dark:#C7D3E0; --on-dark-muted:#8FA6BC;
+  --ok-bg:#EAF5EE; --ok-line:#9CCBAE; --ok-ink:#1B4B30;
+  --warn-bg:#FDECE6; --warn-line:#F0A98D; --warn-ink:#8A2C0B;
+
+  --display:'Lexend',system-ui,sans-serif;
+  --text:'Source Sans 3',system-ui,sans-serif;
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s12:96px;
+  --wrap:980px;
+
+  --shadow-sm:0 6px 24px rgba(11,29,51,.07);
+  --shadow-md:0 18px 40px rgba(11,29,51,.16);
+  --shadow-lg:0 22px 44px rgba(11,29,51,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--text);font-size:16px;line-height:1.6;color:var(--body);
+  background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.15;font-weight:600}
+h1{font-size:40px;font-weight:700;letter-spacing:-.022em}
+h2{font-size:28px;letter-spacing:-.015em}
+h3{font-size:18px}
+h4{font-size:16px}
+p{max-width:66ch}
+a{color:var(--brand)}
+img,svg{display:block}
+::selection{background:var(--signal);color:var(--ink)}
+
+/* ---------- page shell: each .page is one printed sheet ---------- */
+.page{background:var(--white);width:min(100%,var(--wrap));margin:24px auto;
+  padding:var(--s8) var(--s8) var(--s6);box-shadow:var(--shadow-sm);position:relative}
+.page + .page{margin-top:24px}
+
+/* ---------- cover ---------- */
+.cover{background:var(--ink);color:var(--on-dark);overflow:hidden;
+  padding:var(--s8);display:flex;flex-direction:column;min-height:1020px}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(var(--rule-dark) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--rule-dark) 1px,transparent 1px);
+  background-size:104px 104px;
+  -webkit-mask-image:radial-gradient(115% 85% at 72% 8%,#000 18%,transparent 72%);
+          mask-image:radial-gradient(115% 85% at 72% 8%,#000 18%,transparent 72%)}
+.cover-watermark{position:absolute;right:-90px;bottom:-70px;width:430px;opacity:.06;
+  pointer-events:none;z-index:0}
+.cover > *:not(.cover-watermark){position:relative;z-index:1}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4);
+  padding-bottom:var(--s3);border-bottom:1px solid var(--rule-dark)}
+.cover-top img{width:230px;height:auto}
+.cover-ref{text-align:right;font-family:var(--display);font-size:13px;color:var(--on-dark-muted);
+  line-height:1.7}
+.cover-ref b{display:block;color:var(--white);font-weight:600;font-size:14px}
+.cover-mid{margin-top:auto;padding:var(--s8) 0}
+.eyebrow{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--signal);display:block;margin-bottom:var(--s3)}
+.cover h1{color:var(--white);font-size:52px;max-width:18ch}
+.cover-sub{font-size:19px;color:var(--on-dark);margin-top:var(--s3);max-width:52ch}
+.cover-rule{width:72px;height:3px;background:var(--signal);margin:var(--s6) 0 var(--s4)}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);max-width:640px}
+.party span{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--on-dark-muted);display:block;margin-bottom:10px}
+.party b{font-family:var(--display);font-size:19px;font-weight:600;color:var(--white);
+  display:block;line-height:1.3}
+.party small{display:block;font-size:14px;color:var(--on-dark-muted);margin-top:4px;line-height:1.5}
+.cover-foot{margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--rule-dark);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s2);
+  font-size:13px;color:var(--on-dark-muted)}
+.stamp{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);
+  border-radius:3px;padding:6px 12px}
+
+/* ---------- running header on inner pages ---------- */
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);
+  padding-bottom:var(--s2);border-bottom:1px solid var(--rule);margin-bottom:var(--s6);
+  font-size:12px;color:var(--muted)}
+.page-head .ph-left{display:flex;align-items:center;gap:10px;font-family:var(--display);
+  font-weight:600;color:var(--ink);font-size:13px}
+.page-head .ph-left::before{content:"";width:24px;height:24px;flex:none;
+  background-image:url("../assets/logo-icon-sm.png");background-size:contain;
+  background-repeat:no-repeat;background-position:center}
+
+/* ---------- section scaffolding ---------- */
+.section{margin-bottom:var(--s8)}
+.section:last-child{margin-bottom:0}
+.section-head{margin-bottom:var(--s4);max-width:64ch}
+.section-head p{color:var(--muted);font-size:16px;margin-top:10px}
+
+.statement{border-left:4px solid var(--signal);padding:var(--s1) 0 var(--s1) var(--s3);
+  font-family:var(--display);font-size:22px;font-weight:300;line-height:1.45;
+  color:var(--ink);max-width:42ch;margin-bottom:var(--s4)}
+
+/* ---------- cards ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.card{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--ink);
+  border-radius:3px;padding:var(--s3);display:flex;flex-direction:column;gap:10px}
+.card--lead{border-top-color:var(--signal)}
+.card--tint{background:var(--paper)}
+.card svg{stroke:var(--signal);stroke-width:2;fill:none;width:28px;height:28px;
+  stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);font-size:15px}
+.card .k{font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);
+  line-height:1.1}
+.card .k-lbl{font-size:14px;color:var(--muted)}
+
+.ticks{list-style:none;margin-top:auto;padding-top:var(--s2);
+  border-top:1px solid var(--rule);font-size:14px;color:var(--body)}
+.ticks li{padding:4px 0 4px 18px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:2px;
+  background:var(--signal)}
+.ticks--bare{margin-top:0;padding-top:0;border-top:0}
+
+/* ---------- symptoms ---------- */
+.symptoms{list-style:none;display:grid;gap:var(--s2)}
+.symptoms li{display:grid;grid-template-columns:22px 1fr;gap:var(--s2);align-items:start;
+  padding-bottom:var(--s2);border-bottom:1px solid var(--rule);font-size:15px}
+.symptoms li:last-child{border-bottom:0;padding-bottom:0}
+.symptoms svg{width:22px;height:22px;stroke:var(--signal);stroke-width:2;fill:none;margin-top:3px}
+
+/* ---------- flow strip ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.flow-step{background:var(--ink);border:1px solid var(--rule-dark);border-radius:3px;
+  padding:var(--s3);position:relative;color:var(--on-dark)}
+.flow-step h4{color:var(--white);margin-bottom:6px}
+.flow-step p{font-size:14px;color:var(--on-dark-muted);max-width:none}
+.flow-step::after{content:"";position:absolute;top:50%;right:calc(var(--s2) * -1 - 1px);
+  width:16px;height:1px;background:var(--rule-dark)}
+.flow-step:last-child::after{display:none}
+.flow-tag{font-family:var(--display);font-size:13px;color:var(--signal);display:block;
+  margin-bottom:8px}
+
+/* ---------- timeline ---------- */
+.phase{display:grid;grid-template-columns:150px 1fr 200px;gap:var(--s4);
+  padding:var(--s3) 0;border-top:1px solid var(--rule);align-items:start}
+.phase:last-child{border-bottom:1px solid var(--rule)}
+.phase-when{font-family:var(--display);font-size:16px;font-weight:600;color:var(--brand)}
+.phase h3{margin-bottom:6px}
+.phase p{font-size:15px;color:var(--muted)}
+.phase-out{font-size:13px;color:var(--muted);border-left:1px solid var(--rule);
+  padding-left:var(--s3)}
+.phase-out b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);margin-bottom:6px;font-weight:600}
+
+/* ---------- pricing ---------- */
+.table-head{background:var(--signal-tint);border:1px solid var(--rule);
+  border-left:4px solid var(--signal);border-bottom:0;color:var(--ink);
+  font-family:var(--display);font-weight:600;font-size:16px;padding:12px 16px;
+  border-radius:3px 3px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--rule);
+  margin-bottom:var(--s4)}
+thead th{background:var(--brand);color:var(--white);font-family:var(--display);
+  font-weight:600;font-size:13px;text-align:left;padding:11px 14px}
+tbody td{padding:11px 14px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:#FAFCFD}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.num-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.subtotal td{background:var(--signal-tint);font-family:var(--display);font-weight:600;
+  color:var(--ink);border-top:1px solid var(--rule)}
+
+.totals{background:var(--ink);color:var(--on-dark);border-radius:3px;padding:var(--s4);
+  margin-bottom:var(--s3)}
+.totals dl{display:grid;gap:10px}
+.totals .row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);
+  font-size:15px}
+.totals .row span{color:var(--on-dark-muted)}
+.totals .row b{font-family:var(--display);font-weight:600;color:var(--white);
+  font-variant-numeric:tabular-nums}
+.totals .grand{margin-top:var(--s2);padding-top:var(--s3);border-top:1px solid var(--rule-dark);
+  align-items:center}
+.totals .grand span{font-family:var(--display);font-size:16px;font-weight:600;color:var(--white)}
+.totals .grand b{font-size:30px;font-weight:700;color:var(--signal)}
+
+/* ---------- payment schedule ---------- */
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.pay article{border:1px solid var(--rule);border-top:3px solid var(--signal);border-radius:3px;
+  padding:var(--s3)}
+.pay .pct{font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);
+  line-height:1.1}
+.pay .amt{font-family:var(--display);font-size:17px;font-weight:600;color:var(--brand);
+  margin-top:4px}
+.pay p{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* ---------- callouts ---------- */
+.callout{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--signal);
+  border-radius:3px;padding:var(--s3);font-size:14px;margin-bottom:var(--s3)}
+.callout b{font-family:var(--display);display:block;margin-bottom:6px;color:var(--ink)}
+.callout p{max-width:none}
+.callout--warn{background:var(--warn-bg);border-color:var(--warn-line);
+  border-left-color:var(--warn-ink);color:var(--warn-ink)}
+.callout--warn b{color:var(--warn-ink)}
+.note{font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:var(--s3)}
+
+/* ---------- stat rail ---------- */
+.rail{background:var(--ink-2);border-radius:3px;padding:var(--s3) var(--s4)}
+.rail ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.rail li{padding:var(--s2) var(--s3);border-left:1px solid var(--rule-dark)}
+.rail li:first-child{border-left:0;padding-left:0}
+.rail .num{font-family:var(--display);font-size:26px;font-weight:600;color:var(--white);
+  display:block;line-height:1.1}
+.rail .lbl{font-size:13px;color:var(--on-dark-muted);display:block;margin-top:6px}
+
+/* ---------- terms + signature ---------- */
+.terms{list-style:none;counter-reset:t;font-size:14px}
+.terms li{counter-increment:t;padding:10px 0 10px 34px;position:relative;
+  border-bottom:1px solid var(--rule);color:var(--body)}
+.terms li:last-child{border-bottom:0}
+.terms li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:10px;
+  font-family:var(--display);font-size:13px;font-weight:600;color:var(--signal)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);margin-top:var(--s4);
+  padding-top:var(--s4);border-top:1px solid var(--rule)}
+.sign div span{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s4)}
+.sign .line{border-bottom:1px solid var(--ink);height:44px}
+.sign small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* ---------- closing / contact ---------- */
+.close{background:var(--ink);color:var(--on-dark);padding:var(--s8)}
+.close h2{color:var(--white)}
+.close p{color:var(--on-dark)}
+.close a{color:var(--signal)}
+.close-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s6);margin-top:var(--s4);
+  padding-top:var(--s4);border-top:1px solid var(--rule-dark)}
+.close dl dt{font-family:var(--display);font-weight:600;font-size:13px;color:var(--white);
+  margin-top:var(--s2)}
+.close dl dt:first-child{margin-top:0}
+.close dl dd{color:var(--on-dark-muted);font-size:15px}
+.close img{width:200px;height:auto;margin-bottom:var(--s3)}
+.close .foot-note{margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--rule-dark);
+  font-size:12px;color:var(--on-dark-muted);display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:var(--s2)}
+
+/* ---------- motion (screen only) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(22px);
+    transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.is-visible{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .page{padding:var(--s4) var(--s3) var(--s4)}
+  .cover{padding:var(--s4);min-height:auto}
+  .cover h1{font-size:34px}
+  h1{font-size:30px} h2{font-size:23px}
+  .grid-2,.grid-3,.flow,.pay,.parties,.sign,.close-grid{grid-template-columns:1fr}
+  .flow-step::after{display:none}
+  .phase{grid-template-columns:1fr;gap:var(--s1)}
+  .phase-out{border-left:0;padding-left:0;padding-top:var(--s1)}
+  .rail ul{grid-template-columns:1fr 1fr}
+  .rail li:nth-child(3){border-left:0;padding-left:0}
+  table{font-size:13px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:var(--white);font-size:11pt}
+  .page{width:auto;margin:0;padding:0;box-shadow:none;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  .cover{min-height:245mm;padding:16mm}
+  .close{padding:16mm}
+  .card,.pay article,.callout,.rail,.totals,.flow-step{box-shadow:none}
+  .section,.card,.phase,.pay article,table,.totals{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  thead{display:table-header-group}
+  .reveal{opacity:1!important;transform:none!important}
+  a{text-decoration:none}
+  .cover,.close,.flow-step,.totals,.rail{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  thead th,.table-head,tr.subtotal td,.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ 1. COVER ============================ -->
+<section class="page cover">
+  <img class="cover-watermark" src="../assets/logo-icon-reverse.png" alt="">
+  <div class="cover-top">
+    <img src="../assets/logo-full-reverse.png" alt="iTeamExperts">
+    <div class="cover-ref">
+      <b>ITE-2026-014</b>
+      23 September 2026<br>
+      Valid for 30 days
+    </div>
+  </div>
+
+  <div class="cover-mid">
+    <span class="eyebrow">Proposal · Automation &amp; integration</span>
+    <h1>Cutting quote turnaround from three days to the same afternoon</h1>
+    <p class="cover-sub">Connecting the ERP, the CRM and WhatsApp into one quoting flow for the Beirut and Dubai sales teams, with the assistant and dashboard that keep it honest.</p>
+    <div class="cover-rule"></div>
+    <div class="parties">
+      <div class="party">
+        <span>Prepared for</span>
+        <b>Harbour Trading Co.</b>
+        <small>Rami Haddad, Commercial Director<br>r.haddad@harbourtrading.com</small>
+      </div>
+      <div class="party">
+        <span>Prepared by</span>
+        <b>iTeamExperts</b>
+        <small>Nabih Zanaty, Principal Consultant<br>info@iteamexperts.com · +961 78 763729</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <span>Beirut, Lebanon — working across the Gulf and remote</span>
+    <span class="stamp">Confidential</span>
+  </div>
+</section>
+
+<!-- ============================ 2. SUMMARY ============================ -->
+<section class="page">
+  <div class="page-head">
+    <span class="ph-left">iTeamExperts</span>
+    <span>Harbour Trading Co. · ITE-2026-014</span>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>What we understand</h2>
+    </div>
+    <p class="statement">Nobody wakes up wanting AI. Your team wants the quote out before lunch, the WhatsApp answered, and the stock number to be right the first time they ask.</p>
+    <p>Harbour Trading sells across Lebanon and the UAE through a mix of direct accounts and distributors. Since the Dubai office opened, enquiry volume has roughly doubled while the quoting process has not changed: the salesperson checks stock with the warehouse, checks pricing with finance, then rebuilds the quote in Word. Your ERP holds the stock and the pricing; your CRM holds the customer and the history; nothing connects them, so a person does. We spent two days with the Beirut sales team and the operations lead, and this proposal covers what we found and what we would fix first.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h3>What's costing you today</h3>
+    </div>
+    <ul class="symptoms">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>
+        <span>A quote takes three days. Two of them are a salesperson waiting for stock and pricing confirmation from two different people.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>
+        <span>The same six product questions are answered by hand across WhatsApp, Instagram and email — roughly 200 times a week.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>
+        <span>Stock sits in the ERP, customers sit in the CRM, and the reconciliation is a spreadsheet one person rebuilds every Thursday.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>
+        <span>Enquiries that arrive after 6pm get a first reply the next morning. Two of your three competitors answer within the hour.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h3>What changes when this is live</h3>
+    </div>
+    <div class="grid-2">
+      <article class="card card--tint">
+        <span class="k">Same day</span>
+        <span class="k-lbl">quote out, from enquiry to PDF in the client’s inbox</span>
+      </article>
+      <article class="card card--tint">
+        <span class="k">&lt; 2 min</span>
+        <span class="k-lbl">first reply on any channel, at any hour</span>
+      </article>
+      <article class="card card--tint">
+        <span class="k">~6 hrs</span>
+        <span class="k-lbl">returned to each salesperson every week</span>
+      </article>
+      <article class="card card--tint">
+        <span class="k">One</span>
+        <span class="k-lbl">place the stock number lives, for everyone</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 3. SCOPE ============================ -->
+<section class="page">
+  <div class="page-head">
+    <span class="ph-left">iTeamExperts</span>
+    <span>Harbour Trading Co. · ITE-2026-014</span>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Scope of work</h2>
+      <p>Four workstreams, sequenced so each one is live and earning before the next starts. Phase 1 stands alone — if the diagnostic says the quoting flow is not your most expensive problem, we say so and re-scope before you commit to Phase 2.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card card--lead">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.4l3.9 3.2M17.8 7.4l-3.9 3.2M6.2 16.6l3.9-3.2M17.8 16.6l-3.9-3.2"/></svg>
+        <h3>Quoting workflow</h3>
+        <p>One flow from enquiry to signed quote, running across the ERP and the CRM without anyone retyping a line.</p>
+        <ul class="ticks">
+          <li>Live stock and price lookup from the ERP</li>
+          <li>Quote PDF generated and emailed from the CRM</li>
+          <li>Two-step approval for discounts above 12%</li>
+          <li>Expiry reminders and follow-up sequence</li>
+          <li>Full audit trail per quote</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.4l3.9 3.2M17.8 7.4l-3.9 3.2M6.2 16.6l3.9-3.2M17.8 16.6l-3.9-3.2"/></svg>
+        <h3>WhatsApp and web assistant</h3>
+        <p>The six questions that fill your inbox get answered instantly, in Arabic or English, with a clean handover when a human is needed.</p>
+        <ul class="ticks">
+          <li>WhatsApp Business API and site widget</li>
+          <li>Arabic and English, trained on your catalogue</li>
+          <li>Order status lookup against the ERP</li>
+          <li>Handover to a person with the full thread</li>
+          <li>Weekly report of unanswered questions</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v5h-7zM13 13h7v5h-7z"/></svg>
+        <h3>CRM configuration and migration</h3>
+        <p>Your pipeline as it actually runs — distributors, projects and service contracts — rather than a template’s idea of it.</p>
+        <ul class="ticks">
+          <li>Pipeline, stages and required fields</li>
+          <li>Migration of 4,200 contacts and 18 months of history</li>
+          <li>Role-based access for sales, ops and finance</li>
+          <li>Email and WhatsApp threading on the record</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2"/><circle cx="16" cy="9" r="1.6"/></svg>
+        <h3>Sales and stock dashboard</h3>
+        <p>One screen your managers open on Monday, with definitions everyone has agreed in writing.</p>
+        <ul class="ticks">
+          <li>Quote-to-close funnel by rep and by region</li>
+          <li>Stock ageing and reorder view</li>
+          <li>Automated Monday digest by email</li>
+          <li>Agreed metric definitions, documented</li>
+        </ul>
+      </article>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>How we'll run it</h2>
+      <p>Every engagement follows the same four moves. Nothing gets built before it has a number on it.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-tag">Diagnose</span>
+        <h4>Sit with the work</h4>
+        <p>We shadow the people doing the task and count the steps, the tools and the waiting.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-tag">Quantify</span>
+        <h4>Put hours and money on it</h4>
+        <p>Each bottleneck gets a cost per month, so the priority argument is settled by numbers.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-tag">Design</span>
+        <h4>Pick the smallest fix</h4>
+        <p>Sometimes it's an integration, sometimes a bot, sometimes deleting a step entirely.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-tag">Prove</span>
+        <h4>Ship one workflow live</h4>
+        <p>One real process in production before anyone signs off on a bigger programme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. TIMELINE ============================ -->
+<section class="page">
+  <div class="page-head">
+    <span class="ph-left">iTeamExperts</span>
+    <span>Harbour Trading Co. · ITE-2026-014</span>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Timeline</h2>
+      <p>Twelve weeks from kick-off to full handover, with a working quoting flow in production by week six.</p>
+    </div>
+    <div class="timeline">
+      <article class="phase">
+        <div class="phase-when">Week 1–2</div>
+        <div>
+          <h3>Business diagnostic</h3>
+          <p>Interviews with sales, operations and finance, a map of how a quote moves today, and a costed list of where the time goes.</p>
+        </div>
+        <div class="phase-out"><b>You receive</b>A written diagnostic, a process map and a costed opportunity list. Yours to keep, whatever you decide next.</div>
+      </article>
+      <article class="phase">
+        <div class="phase-when">Week 3–6</div>
+        <div>
+          <h3>Quoting workflow live</h3>
+          <p>The ERP and CRM connected, the quote document generated, and the approval step running for the Beirut team on real enquiries.</p>
+        </div>
+        <div class="phase-out"><b>You receive</b>One production workflow, its documentation, and before-and-after numbers on quote turnaround.</div>
+      </article>
+      <article class="phase">
+        <div class="phase-when">Week 7–12</div>
+        <div>
+          <h3>Assistant, CRM and dashboard</h3>
+          <p>The assistant launched, the CRM migrated and the dashboard published — sequenced so each earns its place before the next starts.</p>
+        </div>
+        <div class="phase-out"><b>You receive</b>The wider platform, staff training for sales and ops, and an adoption plan per team.</div>
+      </article>
+      <article class="phase">
+        <div class="phase-when">Ongoing</div>
+        <div>
+          <h3>Run and improve</h3>
+          <p>We monitor what is live, handle exceptions, retrain the assistant on new questions, and meet monthly to review what changed.</p>
+        </div>
+        <div class="phase-out"><b>You receive</b>Monthly reporting, agreed response times and a quarterly roadmap you sign off.</div>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="callout">
+      <b>What we need from you</b>
+      <p>API credentials or a read/write database user for the ERP by the end of week one; a named decision-maker available for a weekly 30-minute review; access to a sandbox CRM instance; your current price list and discount policy in writing; and the product catalogue content for the assistant, in Arabic and English, by the start of Phase 3. Sign-off on each phase within five working days keeps the dates above intact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5. INVESTMENT ============================ -->
+<section class="page">
+  <div class="page-head">
+    <span class="ph-left">iTeamExperts</span>
+    <span>Harbour Trading Co. · ITE-2026-014</span>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Investment</h2>
+      <p>Priced per phase so you can stop after any one of them. Phase 1 is deliberately small — it exists so the numbers in Phase 2 and 3 are yours rather than ours.</p>
+    </div>
+
+    <div class="table-head">Phase 1 — Diagnostic</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="num-col">Qty</th>
+          <th class="num-col">Unit</th>
+          <th class="num-col">Unit price</th>
+          <th class="num-col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Business diagnostic</b><small>Interviews, process mapping and a costed opportunity list across sales, ops and finance.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">phase</td>
+          <td class="num-col">$3,500</td>
+          <td class="num-col">$3,500</td>
+        </tr>
+        <tr class="subtotal">
+          <td colspan="4">Phase 1 — Diagnostic subtotal</td>
+          <td class="num-col">$3,500</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-head">Phase 2 — Quoting workflow</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="num-col">Qty</th>
+          <th class="num-col">Unit</th>
+          <th class="num-col">Unit price</th>
+          <th class="num-col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>ERP ↔ CRM integration</b><small>Two-way sync of products, pricing, stock and customer records.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">integration</td>
+          <td class="num-col">$7,500</td>
+          <td class="num-col">$7,500</td>
+        </tr>
+        <tr>
+          <td><b>Quote generation and approval</b><small>Branded quote PDF, discount approval step, expiry and follow-up automation.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">workflow</td>
+          <td class="num-col">$5,500</td>
+          <td class="num-col">$5,500</td>
+        </tr>
+        <tr class="subtotal">
+          <td colspan="4">Phase 2 — Quoting workflow subtotal</td>
+          <td class="num-col">$13,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-head">Phase 3 — Assistant, CRM and dashboard</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="num-col">Qty</th>
+          <th class="num-col">Unit</th>
+          <th class="num-col">Unit price</th>
+          <th class="num-col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>WhatsApp and web assistant</b><small>Business API setup, bilingual assistant trained on the catalogue, order lookup, human handover.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">workflow</td>
+          <td class="num-col">$8,500</td>
+          <td class="num-col">$8,500</td>
+        </tr>
+        <tr>
+          <td><b>CRM configuration and migration</b><small>Pipeline build, role-based access, migration of 4,200 contacts and 18 months of history.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">project</td>
+          <td class="num-col">$6,000</td>
+          <td class="num-col">$6,000</td>
+        </tr>
+        <tr>
+          <td><b>Sales and stock dashboard</b><small>Funnel, stock ageing and Monday digest, with documented metric definitions.</small></td>
+          <td class="num-col">1</td>
+          <td class="num-col">project</td>
+          <td class="num-col">$4,500</td>
+          <td class="num-col">$4,500</td>
+        </tr>
+        <tr>
+          <td><b>Team training</b><small>Two half-day sessions for sales and operations, with recorded walkthroughs.</small></td>
+          <td class="num-col">2</td>
+          <td class="num-col">day</td>
+          <td class="num-col">$900</td>
+          <td class="num-col">$1,800</td>
+        </tr>
+        <tr class="subtotal">
+          <td colspan="4">Phase 3 — Assistant, CRM and dashboard subtotal</td>
+          <td class="num-col">$20,800</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><b>$37,300</b></div>
+      <div class="row"><span>Phase 2 + 3 booked together</span><b>−$2,300</b></div>
+      <div class="row"><span>VAT (11%)</span><b>$3,850</b></div>
+      <div class="row grand"><span>Total investment</span><b>$38,850</b></div>
+    </div>
+    <p class="note">Excludes third-party licence and usage fees billed directly to you: WhatsApp Business API per-message charges, CRM seat licences, and hosting. Figures are fixed for the validity period of this proposal.</p>
+    <div class="table-head">Ongoing — billed monthly</div>
+    <table>
+      <thead>
+        <tr><th>Item</th><th class="num-col">Per month</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Run and improve retainer</b><small>Monitoring, exception handling, assistant retraining, monthly reporting and a standing review. 30 days included after final handover, then monthly.</small></td>
+            <td class="num-col">$1,200</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>Payment schedule</h3></div>
+    <div class="pay">
+      <article>
+        <span class="pct">30%</span>
+        <div class="amt">$10,500</div>
+        <p>On signature, to schedule the team and begin the diagnostic.</p>
+      </article>
+      <article>
+        <span class="pct">40%</span>
+        <div class="amt">$14,000</div>
+        <p>On the quoting workflow running live in production for the Beirut team.</p>
+      </article>
+      <article>
+        <span class="pct">30%</span>
+        <div class="amt">$10,500</div>
+        <p>On final handover — assistant, CRM and dashboard live, documentation delivered.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="callout callout--warn">
+    <b>Out of scope</b>
+    <p>Anything not explicitly described in this proposal — additional integrations, extra
+    channels, new modules, third-party licence fees, content migration beyond the volumes
+    listed, or changes requested after a phase is signed off — is out of scope. We'll quote it
+    separately and start only on your written approval.</p>
+  </div>
+</section>
+
+<!-- ============================ 6. WHY US + TERMS ============================ -->
+<section class="page">
+  <div class="page-head">
+    <span class="ph-left">iTeamExperts</span>
+    <span>Harbour Trading Co. · ITE-2026-014</span>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Why companies pick us</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7L10 17l-5-5"/></svg>
+        <h3>We diagnose before we quote</h3>
+        <p>You get a costed picture of the problem first. If automation isn't the answer, we say so — and that has happened.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <h3>Strategy and build in one team</h3>
+        <p>The person who scoped it writes it. Nothing gets lost in a handover between a consultancy and a dev shop.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <h3>Live in weeks, not quarters</h3>
+        <p>One working process in production early, so you can judge us on output instead of a Gantt chart.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="M14 4v5h5M9 13h6M9 16.5h6"/></svg>
+        <h3>Everything is documented</h3>
+        <p>Diagrams, credentials and runbooks handed over as we go. If you replace us, you keep a working system.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>
+        <h3>Built for how business runs here</h3>
+        <p>WhatsApp-first customers, Arabic and English, and teams that won't adopt a tool they find slow.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20v-2a3 3 0 00-3-3H7a3 3 0 00-3 3v2"/><circle cx="10.5" cy="8" r="3.2"/><path d="M19 11h3M20.5 9.5v3"/></svg>
+        <h3>We stay after launch</h3>
+        <p>Automations drift when your business changes. Ours get maintained on a retainer instead of quietly rotting.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="rail">
+      <ul>
+        <li><span class="num">40+</span><span class="lbl">automation and platform projects delivered</span></li>
+        <li><span class="num">6 weeks</span><span class="lbl">typical time from diagnosis to first live workflow</span></li>
+        <li><span class="num">24/7</span><span class="lbl">coverage on chat, WhatsApp, email and voice</span></li>
+        <li><span class="num">1 team</span><span class="lbl">strategy, build and support under one contract</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Assumptions and terms</h2>
+    </div>
+    <ol class="terms">
+      <li>Your ERP exposes a REST or SQL interface we can read and write. If access is read-only, the quoting workflow needs a different design and a re-quote.</li>
+      <li>WhatsApp Business API approval, number verification and per-message fees are billed by Meta directly to Harbour Trading Co. and are not included above.</li>
+      <li>Migration covers 4,200 contacts and 18 months of history as sampled. Materially larger volumes are re-estimated before Phase 3 starts.</li>
+      <li>Assistant content is bilingual. Product copy and catalogue data are supplied by your team in the first week of Phase 3.</li>
+      <li>A named decision-maker is available for a weekly 30-minute review, and sign-off on each phase comes back within five working days.</li>
+      <li>This proposal is valid for 30 days from 23 September 2026. After that, scope and pricing are re-confirmed before work starts.</li>
+      <li>This proposal is for discussion purposes and is not a binding agreement. A signed statement of work governs all deliverables, timelines and obligations.</li>
+      <li>All credentials, source code, documentation and runbooks produced in this engagement belong to Harbour Trading Co. and are handed over as each phase completes.</li>
+    </ol>
+
+    <div class="sign">
+      <div>
+        <span>Accepted for Harbour Trading Co.</span>
+        <div class="line"></div>
+        <small>Name, title and date</small>
+      </div>
+      <div>
+        <span>For iTeamExperts</span>
+        <div class="line"></div>
+        <small>Nabih Zanaty, Principal Consultant · 23 September 2026</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 7. CLOSING ============================ -->
+<section class="page close">
+  <img src="../assets/logo-full-reverse.png" alt="iTeamExperts">
+  <h2>Next step</h2>
+  <p>Reply to this email and we will hold two consultant-days in the week of 5 October for the diagnostic. If you would rather talk it through first, thirty minutes this week is enough to confirm scope and dates.</p>
+  <div class="close-grid">
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:info@iteamexperts.com">info@iteamexperts.com</a></dd>
+      <dt>Phone and WhatsApp</dt><dd><a href="tel:+96178763729">+961 78 763729</a></dd>
+      <dt>Based in</dt><dd>Beirut, Lebanon — working across the Gulf and remote</dd>
+      <dt>Hours</dt><dd>Sun–Fri, 9:00–17:00</dd>
+    </dl>
+    <dl>
+      <dt>Your contact</dt><dd>Nabih Zanaty, Principal Consultant</dd>
+      <dt>Reference</dt><dd>ITE-2026-014</dd>
+      <dt>Issued</dt><dd>23 September 2026</dd>
+    </dl>
+  </div>
+  <div class="foot-note">
+    <span>© 2026 iTeamExperts. All rights reserved.</span>
+    <span>Confidential — prepared for Harbour Trading Co.</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(els.length&&'IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('is-visible');});
+  }
+})();
+</script>
+</body>
+</html>
